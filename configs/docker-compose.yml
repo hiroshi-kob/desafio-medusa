@@ -1,0 +1,43 @@
+services:
+
+  kali:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kali-lab
+    hostname: kali-lab
+    networks:
+      lab-network:
+        ipv4_address: 172.30.0.10
+    stdin_open: true
+    tty: true
+
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    container_name: dvwa-lab
+    hostname: dvwa-lab
+    ports:
+      - "127.0.0.1:8080:80"
+    networks:
+      lab-network:
+        ipv4_address: 172.30.0.20
+  
+  metasploitable2:
+    image: cyberacademylabs/metasploitable2:latest
+    container_name: metasploitable2
+    hostname: metasploitable2
+    restart: unless-stopped
+    networks:
+      lab-network:
+        ipv4_address: 172.30.0.30
+    tty: true
+    stdin_open: true
+
+networks:
+  lab-network:
+    name: medusa-lab-network
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
